@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4DCE2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="for Emily">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <title>for Emily — playback test</title>
+  <script type="module" crossorigin src="./assets/index-naztHHRY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CtZNNmc7.css">
+</head>
+<body>
+<main>
+  <h1>for Emily</h1>
+  <p>Brooks Estadt · 2026</p>
+  <p><strong>Playback feasibility build · 0.1.0</strong><br>Plain on purpose. iPhone approval comes before design.</p>
+  <p id="shell-status" role="status">Preparing offline shell…</p>
+  <p id="album-status" role="status">Checking this device…</p>
+  <section aria-label="Install album">
+    <label for="album-file">Add or replace album (private ZIP)</label>
+    <input id="album-file" type="file" accept=".zip,application/zip" disabled>
+    <progress id="import-progress" max="10" value="0" aria-label="Tracks installed" hidden></progress>
+    <p id="import-status" role="status">Install to your Home Screen first, then import from Files in the installed app. Nothing is uploaded.</p>
+  </section>
+  <section aria-label="Player">
+    <img id="cover" width="180" height="180" alt="for Emily album cover" hidden>
+    <h2 id="track-title">Her</h2>
+    <p id="player-status" role="status">Add the album to begin.</p>
+    <audio id="audio" preload="metadata"></audio>
+    <div class="controls">
+      <button id="previous" disabled>Previous</button>
+      <button id="play" disabled>Play</button>
+      <button id="next" disabled>Next</button>
+    </div>
+    <label for="seek">Track position</label>
+    <input id="seek" type="range" min="0" max="1" step="0.1" value="0" disabled>
+    <p><output id="elapsed">0:00</output> / <output id="duration">0:00</output></p>
+    <ol id="tracks" aria-label="Album tracks"></ol>
+  </section>
+  <details>
+    <summary>iPhone test diagnostics</summary>
+    <p>Local only. No analytics or automatic reporting.</p>
+    <button id="copy-log">Copy test log</button>
+    <pre id="diagnostics"></pre>
+    <pre id="event-log"></pre>
+  </details>
+  <p id="update-status" role="status"></p>
+</main>
+</body>
+</html>
