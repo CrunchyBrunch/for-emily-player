@@ -14,8 +14,8 @@
   <link rel="preload" href="./fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <title>for Emily</title>
-  <script type="module" crossorigin src="./assets/index-BFYuQEc2.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-c6lY49jH.css">
+  <script type="module" crossorigin src="./assets/index-C77GfEkp.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CQoinj8r.css">
 </head>
 <body>
 <main>
@@ -51,11 +51,15 @@
     <div class="track-heading"><h2 id="track-title">Her</h2><p class="artist">Brooks Estadt</p></div>
     <p id="player-status" class="player-message" role="status">Add the album to begin.</p>
     <audio id="audio" preload="metadata"></audio>
+    <div class="transport-area">
     <div class="controls">
       <button id="previous" class="skip" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 8 12l11 7Z"/></svg><span class="sr-only">Previous</span></button>
       <button id="play" disabled>Play</button>
       <button id="next" class="skip" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l11 7-11 7Z"/></svg><span class="sr-only">Next</span></button>
     </div>
+    <button id="shuffle" disabled aria-label="Shuffle" aria-pressed="false" aria-describedby="shuffle-note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 4-3 6-6s4-6 6-6h3m-4-4 4 4-4 4"/></svg></button>
+    </div>
+    <p id="shuffle-note" hidden>shuffle skips automatically while the app is open. turn it off for uninterrupted album playback while locked.</p>
     <div class="progress-area">
       <label for="seek" class="sr-only">Track position</label>
       <input id="seek" type="range" min="0" max="1" step="0.1" value="0" disabled>
@@ -63,23 +67,27 @@
     </div>
     <ol id="tracks" aria-label="Album tracks"></ol>
   </section>
+  <aside id="upgrade-notice" hidden><p id="upgrade-text"></p><button id="upgrade-open">install album update</button></aside>
+  <details class="diagnostics-panel" id="album-options">
+    <summary>album options</summary>
   <section class="install-section" aria-label="Install album">
     <label for="album-file">add or replace album <span>(private ZIP)</span></label>
     <input id="album-file" type="file" accept=".zip,application/zip" disabled>
     <progress id="import-progress" max="10" value="0" aria-label="Tracks installed" hidden></progress>
     <p id="import-status" role="status">Install to your Home Screen first, then import from Files in the installed app. Nothing is uploaded.</p>
   </section>
-  <details class="diagnostics-panel">
-    <summary>album &amp; device details</summary>
+    <button id="restore-album" hidden>use previous album</button>
+    <details class="device-details"><summary>album &amp; device details</summary>
     <p id="shell-status" role="status">Preparing offline shell…</p>
     <p id="album-status" role="status">Checking this device…</p>
     <p>Local only. No analytics or automatic reporting.</p>
     <button id="copy-log">Copy test log</button>
     <pre id="diagnostics"></pre>
     <pre id="event-log"></pre>
+    </details>
+    <p id="update-status" role="status"></p>
   </details>
-  <p id="update-status" role="status"></p>
   <footer>recorded for Emily <span>BE-091526</span></footer>
-</main>
+</main>
 </body>
 </html>
